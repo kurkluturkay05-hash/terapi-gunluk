@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notes</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <h1>Terapi Günlüğü</h1>
+
+      <div class="form">
+        <input type="date" id="note-date" />
+
+        <input
+          type="number"
+          id="note-mood"
+          placeholder="Ruh Hali (0-10)"
+          min="0"
+          max="10"
+        />
+
+        <textarea
+          id="note-content"
+          placeholder="Bugün neler oldu, ne hissettin?"
+        ></textarea>
+
+        <button id="add-note-btn">Kaydet</button>
+      </div>
+
+      <h2>Takvim</h2>
+      <div class="cal-header">
+        <button id="prevMonth">◀</button>
+        <h3 id="monthTitle"></h3>
+        <button id="nextMonth">▶</button>
+      </div>
+      <div id="calendar"></div>
+
+      <h2>Geçmiş Kayıtlar</h2>
+      <div id="notes-container"></div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

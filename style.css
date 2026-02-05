@@ -1,0 +1,183 @@
+/* --- 1. GENEL AYARLAR VE FONT --- */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Outfit:wght@600;700&display=swap");
+
+:root {
+  --primary: #007aff;
+  --bg-gradient: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --text-main: #1d1d1f;
+  --text-muted: #86868b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-gradient);
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+  color: var(--text-main);
+}
+
+/* --- 2. ANA PANEL (#app) --- */
+#app {
+  max-width: 850px;
+  width: 100%;
+  background: var(--glass-bg);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-radius: 35px;
+  padding: 40px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+  animation: entrance 0.8s ease-out;
+}
+
+/* --- 3. FORM VE GİRDİLER (.form) --- */
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+input,
+textarea {
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 14px;
+  border-radius: 12px;
+  outline: none;
+  transition: 0.3s;
+}
+
+textarea {
+  grid-column: span 2;
+  min-height: 120px;
+  /* Uzun metin düzeltmesi */
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+#add-note-btn {
+  grid-column: span 2;
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* --- 4. TAKVİM VE AY DEĞİŞTİRME --- */
+.cal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  margin-top: 30px;
+}
+
+.cal-header button {
+  background: white;
+  color: var(--primary);
+  border: 1px solid rgba(0, 122, 255, 0.2);
+  padding: 8px 15px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.cal-day {
+  aspect-ratio: 1;
+  background: white;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.cal-day.has-note {
+  /* app.js'deki class */
+  background: #e5f1ff;
+  color: var(--primary);
+  font-weight: bold;
+}
+
+/* --- 5. NOT KARTLARI (.note-card) --- */
+.note-card {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  margin-top: 15px;
+  position: relative;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+}
+
+.note-card p {
+  /* Resimdeki taşma problemini çözen kritik kod: */
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.delete-btn {
+  /* */
+  background: #ff3b30;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* --- 6. MOBİL UYUMLULUK (RESPONSIVE) --- */
+@media (max-width: 600px) {
+  #app {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .form {
+    grid-template-columns: 1fr;
+  } /* Kutuları alt alta al */
+
+  h1 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+  }
+
+  .cal-day {
+    font-size: 0.8rem;
+    border-radius: 8px;
+  }
+}
+
+@keyframes entrance {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
